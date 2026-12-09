@@ -39,13 +39,10 @@ set(PRIV_REQUIRES "")
 set(EMBED_FILES "")
 
 # Common sources
-file(GLOB_RECURSE SOURCES 
-    "src/local/*.cpp" 
-    "src/registry/*.cpp"
-    "src/device/*.cpp" 
-    "src/app/*.cpp"
-    "src/misc/*.cpp"
-  "src/misc/console/*.cpp"
+file(GLOB_RECURSE SOURCES
+    "src/core/*.cpp"
+    "src/middleware/*.cpp"
+    "src/driver/*.cpp"
 )
 
 # Exclude display-dsi.cpp and ili9881c.cpp from common sources
@@ -53,15 +50,15 @@ list(FILTER SOURCES EXCLUDE REGEX ".*display-dsi\\.cpp$")
 list(FILTER SOURCES EXCLUDE REGEX ".*ili9881c\\.cpp$")
 # list(FILTER SOURCES EXCLUDE REGEX ".*elf_loader\\.cpp$")
 
-# u8g2 HAL 源码保留在 src/misc/ 中，但不参与编译（不引入 u8g2 组件依赖）。
+# u8g2 HAL 源码保留在 src/middleware/ 中，但不参与编译（不引入 u8g2 组件依赖）。
 # 如需启用，请在本行注释掉后自行在 components/ 下提供 u8g2 组件。
 list(FILTER SOURCES EXCLUDE REGEX ".*u8g2-hal-esp-idf\\.cpp$")
 
 # board 源码已拆分到 nix-board-esp-idf，wrapper 不再编译任何 board 源码。
-# p4 专用 local/device 源码仍需按目标加入。
+# p4 专用 core/driver 源码仍需按目标加入。
 if(IDF_TARGET STREQUAL "esp32p4")
-    list(APPEND SOURCES "src/local/display-dsi.cpp")
-    list(APPEND SOURCES "src/device/ili9881c.cpp")
+    list(APPEND SOURCES "src/core/display-dsi.cpp")
+    list(APPEND SOURCES "src/driver/ili9881c.cpp")
 endif()
 
 idf_component_register(
