@@ -1,7 +1,5 @@
 #pragma once
 
-#if __has_include("esp_elf.h")
-
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -189,5 +187,3 @@ class ElfLoader
 };
 
 }  // namespace wrapper
-
-#endif  // __has_include("esp_elf.h")

@@ -6,8 +6,6 @@
 #include <string>
 #include <vector>
 
-#if __has_include("esp_elf.h")
-
 namespace wrapper
 {
 
@@ -299,5 +297,3 @@ void ElfLoader::SetSymbolResolver(symbol_resolver resolver) { elf_set_symbol_res
 void ElfLoader::ResetSymbolResolver() { elf_reset_symbol_resolver(); }
 
 }  // namespace wrapper
-
-#endif  // __has_include("esp_elf.h")

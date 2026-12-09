@@ -1,7 +1,5 @@
 #include "pi4ioe5v6408.hpp"
 
-#if __has_include("esp_io_expander.h")
-
 namespace wrapper
 {
 
@@ -148,5 +146,3 @@ bool Pi4ioe5v6408::PrintState()
 }
 
 }  // namespace wrapper
-
-#endif  // __has_include("esp_io_expander.h")

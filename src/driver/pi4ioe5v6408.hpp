@@ -1,9 +1,8 @@
 #pragma once
 
-#if __has_include("esp_io_expander.h")
-
 #include "esp_io_expander.h"
 #include "esp_io_expander_pi4ioe5v6408.h"
+
 #include "core/i2c.hpp"
 
 namespace wrapper
@@ -42,5 +41,3 @@ class Pi4ioe5v6408
 };
 
 }  // namespace wrapper
-
-#endif  // __has_include("esp_io_expander.h")

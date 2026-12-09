@@ -1,9 +1,8 @@
 #pragma once
 
-#if __has_include("esp_lcd_touch_gt911.h")
+#include "esp_lcd_touch_gt911.h"
 
 #include "middleware/touch.hpp"
-#include "esp_lcd_touch_gt911.h"
 
 namespace wrapper
 {
@@ -17,5 +16,3 @@ class Gt911 : public I2cTouch
 };
 
 }  // namespace wrapper
-
-#endif
