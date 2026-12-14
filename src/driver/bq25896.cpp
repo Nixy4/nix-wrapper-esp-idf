@@ -29,14 +29,14 @@ bool Bq25896::Deinit() { return device_.Deinit(); }
 
 bool Bq25896::ResetDefault()
 {
-    // REG09 bit[7] = 1 triggers register reset
+    // REG14 bit[7] = REG_RST（自清零），触发寄存器恢复默认值
     uint8_t val = 0;
-    if (!device_.ReadReg8(REG09, val, -1))
+    if (!device_.ReadReg8(REG14, val, -1))
         return false;
     val |= 0x80;
-    if (!device_.WriteReg8(REG09, val, -1))
+    if (!device_.WriteReg8(REG14, val, -1))
     {
-        logger_.Error("Failed to write REG09 for reset");
+        logger_.Error("Failed to write REG14 for reset");
         return false;
     }
     logger_.Info("BQ25896 reset to defaults");
@@ -119,6 +119,15 @@ bool Bq25896::DisableMeasure()
     return true;
 }
 
+bool Bq25896::IsVbusPresent()
+{
+    // REG0C[7] = VBUS_GD：1 = VBUS 正常接入
+    uint8_t val = 0;
+    if (!device_.ReadReg8(REG0C, val, -1))
+        return false;
+    return (val & 0x80) != 0;
+}
+
 bool Bq25896::Shutdown(bool delayed)
 {
     // REG09[5] = BATFET_DIS : 1 = disconnect BATFET → VSYS loses power
@@ -129,9 +138,19 @@ bool Bq25896::Shutdown(bool delayed)
         return false;
 
     if (delayed)
-        val |= (1u << 3);  // BATFET_DLY
+    {
+        // 先置 BATFET_DLY，再置 BATFET_DIS，避免 I2C 事务中途掉电
+        val |= (1u << 3);
+        if (!device_.WriteReg8(REG09, val, -1))
+        {
+            logger_.Error("Failed to set BATFET_DLY");
+            return false;
+        }
+    }
     else
+    {
         val &= ~(1u << 3);  // immediate
+    }
 
     val |= (1u << 5);  // BATFET_DIS
 

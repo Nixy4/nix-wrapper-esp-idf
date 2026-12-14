@@ -37,8 +37,8 @@ dependencies:
     public: true    
 repository: https://github.com/Nixy4/nix-wrapper-esp-idf
 url: https://github.com/Nixy4/nix-wrapper-esp-idf
-description: "nix-wrapper-esp-idf component"
-version: "0.1.1"
+description: "ESP-IDF 的 C++ 封装框架：core / middleware / driver 分层，覆盖总线、外设与常用中间件"
+version: "0.2.1"
 targets:
   - esp32s3
   - esp32p4

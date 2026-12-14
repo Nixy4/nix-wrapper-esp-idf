@@ -29,6 +29,7 @@ class Bq25896
     static constexpr uint8_t REG04 = 0x04;  ///< Charge current control
     static constexpr uint8_t REG06 = 0x06;  ///< Charge voltage control
     static constexpr uint8_t REG09 = 0x09;  ///< Operation control
+    static constexpr uint8_t REG0C = 0x0C;  ///< Fault / VBUS status
     static constexpr uint8_t REG14 = 0x14;  ///< Device ID / part number
 
     explicit Bq25896(Logger& logger);
@@ -59,6 +60,9 @@ class Bq25896
 
     /** @brief Disable ADC continuous conversion */
     bool DisableMeasure();
+
+    /** @brief VBUS 适配器是否接入（REG0C[7] = VBUS_GD） */
+    bool IsVbusPresent();
 
     /**
      * @brief Software power-off via BATFET disable (REG09 bit[5] = BATFET_DIS).
